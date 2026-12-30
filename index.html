@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Chandra Prakash S</title>
-<meta name="claude:search" content="A one-page personal portfolio for a backend-focused full-stack software engineer that leads with a self-hosted homelab. Visitors read about the homelab, side projects, skills, articles about running it, a short work history and contact links, and can request his resume. It has a clean white and black look with concrete grey panels, a yellow accent and a labelled drawing of a self-hosted home server setup. Also known as a developer portfolio, personal website or online resume.">
+<meta name="claude:search" content="A one-page personal portfolio for a backend-focused full-stack software engineer that leads with a self-hosted homelab. Visitors read about the homelab, side projects, skills, a short work history and contact links, and can request his resume. It has a clean white and black look with concrete grey panels, a yellow accent and a labelled drawing of a self-hosted home server setup. Also known as a developer portfolio, personal website or online resume.">
 <meta name="description" content="Chandra Prakash S, backend-focused full-stack engineer. Java, Spring Boot, React, and LLM features in production at Zoho.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -91,7 +91,7 @@ footer{padding:28px 0;font-size:14px;color:var(--mute);border-top:1px solid var(
 <body>
 <header class="top"><div class="wrap">
   <a class="name" href="#top">Chandra Prakash S</a>
-  <nav aria-label="Sections"><a href="#skills">Skills</a><a href="#homelab">Homelab</a><a href="#projects">Projects</a><a href="#articles">Articles</a><a href="#experience">Experience</a><a href="#contact">Contact</a></nav>
+  <nav aria-label="Sections"><a href="#skills">Skills</a><a href="#homelab">Homelab</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#contact">Contact</a></nav>
 </div></header>
 
 <main id="top">
@@ -152,65 +152,6 @@ footer{padding:28px 0;font-size:14px;color:var(--mute);border-top:1px solid var(
   <div class="projects" id="proj"></div>
 </div></section>
 
-
-<section id="articles"><div class="wrap">
-  <h2>Articles</h2>
-  <p class="note" style="margin:-16px 0 28px">Write-ups from building and breaking my homelab.</p>
-  <div class="arts"><details class="art" id="silent-outage"><summary><h3>A silent 3.5-hour outage, caused by a routine package update</h3><p class="note" style="margin:6px 0 0">The health check said 200. The database said otherwise.</p><div class="tags"><span>Postgres</span><span>FUSE</span><span>gocryptfs</span><span>Monitoring</span></div><span class="more">Read</span></summary><div class="artbody">
-<p>I found this one by accident. I was testing a new service against my Collect Files database, and the first connection timed out. Digging in, Postgres and my object store had been quietly broken for about three and a half hours. Nothing had alerted me.</p>
-<h4>The health check lied, sort of</h4>
-<p>The app's health endpoint was returning HTTP 200. The body said "degraded", with a database pool timeout and a storage read timeout. My monitor only checked the status code, so as far as it knew, everything was fine. The endpoint was honest. I just wasn't reading what it said.</p>
-<h4>What was actually wrong</h4>
-<p>Postgres' logs kept repeating "Socket not connected" on a plain file read. That error on a file operation points at a FUSE filesystem. My database and object storage sit on gocryptfs encrypted volumes, and gocryptfs is a FUSE filesystem: every file operation is a round trip to a userspace daemon through the kernel.</p>
-<p>Here's the part I didn't know before. When a long-running process opens a file on a FUSE mount, its file handle is tied to that specific daemon instance. If the daemon restarts, even cleanly and with the mount reappearing instantly, those old handles are dead for good. New processes see a perfectly healthy mount. Only the process that already had files open is broken, and it stays broken until it reopens them, which for a server usually means a restart.</p>
-<p>The timestamps confirmed it. The Postgres container had been up for 21 hours. The encryption services under its data had been up for 3 hours 39 minutes.</p>
-<h4>Why the encryption layer restarted</h4>
-<p>It wasn't a crash. The system journal showed a clean stop and start, and nothing was killed for memory. The daily unattended security update had been running in that exact window, and one networking-related package took almost two minutes to install. Its install hooks restarted networking, every Docker network interface got re-created, and my encryption services got swept up in the same cascade.</p>
-<h4>Did I lose data?</h4>
-<p>No. Postgres' crash recovery replayed a tiny amount of log on restart, which fits a server that failed every write for hours instead of one that dropped work in flight. Restarting the database, the object store and the two apps holding connections to them was enough.</p>
-<h4>What I took away</h4>
-<ul><li>A health check that only looks at the status code can stay green through a real outage. Check the status field in the body too.</li>
-<li>A container sitting on a FUSE mount can't tell when that mount gets swapped underneath it. Something outside it has to restart it when the mount restarts.</li>
-<li>Routine updates can restart things you never thought were connected. Timestamps across logs were what tied it together.</li></ul>
-</div></details><details class="art" id="cpu-usage"><summary><h3>How CPU usage is actually calculated</h3><p class="note" style="margin:6px 0 0">Why my monitoring script is the busiest process on its own page.</p><div class="tags"><span>Linux</span><span>/proc</span><span>Monitoring</span></div><span class="more">Read</span></summary><div class="artbody">
-<p>I built a small Pi health page, and the busiest process on it was always the script generating the page. That looked like a bug. It wasn't. It's a direct result of how CPU usage has to be measured on Linux at all.</p>
-<h4>There's no "% busy" to read</h4>
-<p>The kernel doesn't keep a live CPU percentage anywhere. It keeps cumulative counters, ticks added up since boot, that only ever go up. To get a percentage, you take two snapshots, see how much each counter grew, and divide by the total growth. Every CPU% you've ever seen is that shape: two reads of a counter with a sleep in between.</p>
-<h4>What a tick is</h4>
-<p>A hardware timer interrupts the CPU at a fixed rate, usually 100 times a second. Each time it fires, the kernel looks at whatever is running at that instant and credits one tick to its bucket: user, system, idle, or iowait. That's it. It's sampling, not a stopwatch.</p>
-<p>Say you sample, wait one second, sample again, and get 70 idle ticks, 25 user and 5 system. That's 100 ticks, and 70 of them caught the CPU idle, so it was about 30% busy. A process that starts and finishes between two ticks is invisible, and one that runs for a sliver right before a tick gets the whole tick. At 100 samples a second across real workloads, it averages out.</p>
-<h4>The global number</h4>
-<p>My script reads the first line of <code>/proc/stat</code>, sleeps 150 ms, reads it again, and computes 100 &times; (1 &minus; idle / total). I count iowait as idle, the same as <code>top</code> does. A process waiting on disk isn't using the core, and counting it as busy would make a disk-bound box look CPU-bound.</p>
-<h4>Per process, and why it can pass 100%</h4>
-<p>Each process has its own user and kernel tick counters since it started. Same trick: two snapshots, a delta, converted to seconds with the ticks-per-second rate and compared with the real time elapsed. A process using four cores fully shows 400%. That's correct, not a bug.</p>
-<h4>Why 150 ms</h4>
-<p>There's no right answer. A shorter window is noisier and the measuring work becomes a bigger share of it. A longer one is steadier but makes every page load slower. 150 ms felt responsive for a page that polls every few seconds.</p>
-<h4>The observer effect</h4>
-<p>To get a per-process number, the script opens and parses the stat file of every process twice, 40 to 80 of them, inside the same 150 ms window it's measuring. Meanwhile almost everything else is a server sitting idle waiting for work. So the script really is the busiest thing on the CPU during that slice. It tops its own chart because that's the truth.</p>
-<h4>Load average isn't CPU%</h4>
-<p>CPU% is a snapshot that ignores disk waits. Load average is a smoothed average over 1, 5 and 15 minutes that includes processes stuck waiting on disk. A box with a slow disk can show high load and low CPU at the same moment, and both numbers are right.</p>
-</div></details><details class="art" id="collect-files"><summary><h3>Designing Collect Files: uploads without accounts</h3><p class="note" style="margin:6px 0 0">Large files, resumable uploads and a shared quota on a Raspberry Pi.</p><div class="tags"><span>System design</span><span>FastAPI</span><span>PostgreSQL</span><span>S3</span></div><span class="more">Read</span></summary><div class="artbody">
-<p>Collect Files solves an old problem. Someone needs to send me files, I don't want to make them an account anywhere, and I want to review and download what arrived later. I make a share link, they drop files into it from any browser, and I look at everything from a separate admin page only I can reach.</p>
-<p>The idea is simple. What made it worth designing properly is that it has the same problems a real upload service has: big files that can't sit in one server's memory, uploads that get interrupted, two people uploading at the same moment against one quota, crashes in the middle of an operation, and strangers on the internet who should be treated as adversaries.</p>
-<h4>Decision 1: file bytes never pass through my app</h4>
-<p>The browser asks the app for an upload, the app checks the quota and type and signs presigned URLs, and the browser uploads parts straight to S3-compatible storage (Garage). The app only decides, signs and records. If bytes went through the app, every upload would hold a worker's memory and CPU for the whole transfer, and the app would become the ceiling for the whole system.</p>
-<p>Each part's signed URL includes its exact byte length, so a client can't send more than it reserved. The storage rejects a mismatch on its own. I don't have to check sizes in my code; the signature enforces it.</p>
-<h4>Decision 2: public and admin are separate services</h4>
-<p>Same codebase, different entry point, different network exposure. The public half is internet-facing; the admin half isn't reachable from the internet at all. If the upload code has a bug, the worst case is a stranger uploading a bad file. There's no code path from that process into the admin one.</p>
-<h4>Decision 3: bytes and metadata live in different systems</h4>
-<p>Object storage holds bytes. Postgres holds everything I'd want to query or lock. "Has this folder hit its file limit?" is a count inside a lock in Postgres, and awkward to even ask an object store.</p>
-<h4>The hard part: two uploads, one quota</h4>
-<p>Two uploads can race for the last bytes of a folder's quota. I take a Postgres advisory lock for the global disk quota first, then lock the folder's row. Always in that order, because taking them in different orders in different transactions is how you get a deadlock. I also count slots from live rows instead of keeping a counter. My first version had a counter that never went down on delete, so deleted files kept using up slots forever.</p>
-<h4>Every request has to survive being sent twice</h4>
-<p>Networks drop replies and clients retry. A finished duplicate returns straight away. A reload mid-upload gets its existing session back and only sends the missing parts. A repeated "complete" call gets serialized by a row lock, and the second one finds the work already done.</p>
-<h4>Cleaning up after crashes</h4>
-<p>A background job runs every 5 minutes, one instance at a time, and handles four cases: uploads abandoned mid-way, uploads the storage knows about but the database doesn't (a crash between the two), objects left behind by a failed delete, and folders past their retention. Deletes remove the database row before the object, so a crash leaves a harmless orphan for the cleanup job instead of a row pointing at nothing.</p>
-<h4>When I split out a storage service</h4>
-<p>At first the app held the storage credentials and signed URLs itself. That's fine with one consumer. When a second app needed storage, I moved storage into its own small gateway service. It owns generic mechanics like signing, multipart lifecycle and keeping each app in its own space. Business rules like quotas and file-type checks stayed in Collect Files. My honest answer to "when do you extract a microservice" is: when a second real consumer shows up, not before.</p>
-<h4>Security, briefly</h4>
-<p>The share link's long random token is the credential. Uploaded files are checked by their actual bytes, not the extension the client claims. The admin side is a separate service on a private network behind single sign-on. Containers run read-only with minimal privileges.</p>
-</div></details></div>
-</div></section>
 
 <section id="experience" class="plane"><div class="wrap">
   <h2>Experience</h2>
