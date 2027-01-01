@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Chandra Prakash S</title>
 <meta name="claude:search" content="A one-page personal portfolio for a backend-focused full-stack software engineer that leads with a self-hosted homelab. Visitors read about the homelab, side projects, skills, a short work history and contact links, and can request his resume. It has a clean white and black look with concrete grey panels, a yellow accent and a labelled drawing of a self-hosted home server setup. Also known as a developer portfolio, personal website or online resume.">
-<meta name="description" content="Chandra Prakash S, backend-focused full-stack engineer. Java, Spring Boot, React, and LLM features in production at Zoho.">
+<meta name="description" content="Chandra Prakash S, senior software engineer. Java backend, distributed real-time systems and AI features in production at Zoho.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -43,6 +43,9 @@ button.btn{cursor:pointer;background:none;color:inherit;font-family:inherit}butt
 .art[open] .more{display:none}
 .artbody{padding:0 clamp(18px,3vw,28px) clamp(18px,3vw,28px);max-width:44em}
 .artbody h4{font-size:18px;margin:24px 0 6px}.artbody p,.artbody li{margin:0 0 12px}
+.tool{border-top:1.5px solid var(--line);padding-top:20px;margin-top:8px}
+.tool dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px 32px;margin:12px 0 0}
+.tool dt{font-weight:600;font-size:15px}.tool dd{margin:2px 0 0;color:var(--mute);font-size:15px}
 .mark{background:var(--hi);color:var(--hiink);padding:0 .2em}
 .cta{display:flex;flex-wrap:wrap;gap:12px}
 .btn{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border:1.5px solid var(--line);text-decoration:none;font-weight:600;font-size:16px}
@@ -98,7 +101,7 @@ footer{padding:28px 0;font-size:14px;color:var(--mute);border-top:1px solid var(
 <div class="wrap hero">
   <div>
     <h1>I build backend systems, and I run my own.</h1>
-    <p class="lead">Backend-focused full-stack engineer with 6.5 years in Java, Spring Boot and React. At home I self-host a <span class="mark">monitored, single-sign-on homelab</span> on one Raspberry Pi.</p>
+    <p class="lead">Senior software engineer: Java backend, distributed real-time systems and AI, 6.5 years in. At home I self-host a <span class="mark">monitored, single-sign-on homelab</span> on one Raspberry Pi.</p>
     <div class="cta">
       <a class="btn main req" href="mailto:prakashchandra.cp@outlook.com?subject=Resume%20request&amp;body=Hi%20Chandra%2C%0A%0AI%27d%20like%20a%20copy%20of%20your%20resume.%0A%0AName%3A%0ACompany%3A%0ARole%3A%0A">Request resume</a>
       <a class="btn" href="#skills">See my skills</a>
@@ -165,7 +168,7 @@ footer{padding:28px 0;font-size:14px;color:var(--mute);border-top:1px solid var(
     <p class="when">Hindusthan College of Engineering and Technology · 2016 – 2020</p>
     <p style="margin-top:18px"><b>Sainik School Amaravathinagar</b></p>
     <p class="when">2009 – 2015</p>
-    <p style="margin-top:18px" class="when">Off the keyboard: full marathon finisher, cycling, Hyrox and reading.</p>
+    <p style="margin-top:18px" class="when">Off the keyboard: distance running (full marathon), cycling, Hyrox and reading.</p>
   </div>
 </div></section>
 
@@ -231,15 +234,21 @@ form.addEventListener("submit",async e=>{
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 const jobs=[
- {co:"Zoho",role:"Member Technical Staff, Zoho Show",when:"Feb 2021 – Present",pts:[
-  "Built AI content generation for Zoho Show: LLM API integration, context-aware prompts and post-generation actions.",
-  "Made bulk slide reordering about five times faster by removing the DOM recalculation that froze the editor.",
-  "Led a team of 3 moving a legacy jQuery/JSP app to React, with REST APIs on Java and tests in Vitest.",
-  "Owned release management for two years and built a Jenkins pipeline to automate dependency bumps.",
-  "Built features for a real-time collaborative editor on Operational Transformation, integrating services via Protocol Buffers.",
-  "Interviewed engineering candidates and mentored engineers on the team."]},
- {co:"Ducen (Analance)",role:"Full Stack Developer",when:"Oct 2020 – Feb 2021",pts:[
-  "Built SVG charting and reusable UI components in Angular, with a C#/.NET Core backend."]}
+ {co:"Zoho",role:"Senior Software Engineer (Member Technical Staff), Zoho Show",when:"Feb 2021 – Present",pts:[
+  "Architected and built the AI content generation pipeline for Zoho Show: LLM integration, context-aware prompting and post-generation actions.",
+  "Module owner, Broadcast: built live broadcast with WebRTC video conferencing (signaling, ICE negotiation, media-session lifecycle) and real-time chat over WebSockets on Operational Transformation.",
+  "Built Zoho Show's Subresource Integrity stack end to end, and enforced CSP, encryption at rest and egress lockdown.",
+  "Led a team of 3 migrating a legacy jQuery/JSP app to React, with REST APIs on Java, structured logging and analytics, tested with Vitest.",
+  "Built a Redis cache (TTL, eviction, invalidation) in front of PostgreSQL to take read load off the database.",
+  "Diagnosed and fixed a critical rendering bottleneck in the editor, making bulk slide operations 5x faster.",
+  "Module owner, Chart rendering: owned the chart rendering engine end to end, adding reverse-order rendering and new formatting options.",
+  "Built a headless Chrome (Puppeteer) thumbnail service with success and error metrics and latency alerts, and fixed a production race between preview and video-thumbnail generation with event-driven coordination.",
+  "Owned releases for two years and automated tests and dependency bumps in Jenkins.",
+  "Extended client-server sync and conflict resolution in the real-time collaborative editor on Operational Transformation, with services integrated via Protocol Buffers.",
+  "Built team-wide Claude Code skills and agents, including code review; interviewed about 30 candidates, mentored 2 engineers and built onboarding for new joiners."]},
+ {co:"Ducen (Analance)",role:"Full Stack Developer",when:"Jul 2019 – Feb 2021 (intern until Oct 2020)",pts:[
+  "Built SVG charting and reusable Observable-pattern UI components in Angular for the Analance data analytics platform.",
+  "Added DLL obfuscation to the C#/.NET Core backend to protect proprietary logic in shipped builds."]}
 ];
 document.getElementById('jobs').innerHTML=jobs.map(j=>`<div class="job"><div><h3>${esc(j.co)}</h3><div>${esc(j.role)}</div><div class="when">${esc(j.when)}</div></div><ul>${j.pts.map(p=>`<li>${esc(p)}</li>`).join('')}</ul></div>`).join('');
 
@@ -261,14 +270,27 @@ const proj=[
 document.getElementById('proj').innerHTML=proj.map(p=>`<article class="proj"><h3>${esc(p.t)}</h3><p>${esc(p.d)}</p><div class="tags">${p.tags.map(t=>`<span>${esc(t)}</span>`).join('')}</div></article>`).join('');
 
 const sk=[
- ["Java backend services","Six years of Java services on Apache Struts and Spring Boot at Zoho, talking to each other over REST and Protocol Buffers.",["Java","Spring Boot","Apache Struts","REST","Protocol Buffers","Microservices"]],
- ["Correctness under concurrency","Real-time collaborative editing on Operational Transformation at work. At home, Postgres advisory locks and idempotent completion keep Collect Files right when uploads race.",["Operational Transformation","PostgreSQL","Advisory locks","Idempotent APIs","Redis","Hazelcast"]],
- ["Fast, maintainable front ends","Led a team of 3 moving a legacy jQuery/JSP app to React, and made bulk slide reordering about five times faster by removing a DOM recalculation.",["React","Redux","TypeScript","Angular","Accessibility"]],
- ["Self-hosting and security","Run my own services behind one public entry point, single sign-on and encrypted storage, with health checks kept as code.",["Docker","NGINX","Tailscale","Authelia","Gatus","Loki","Grafana"]],
- ["Shipping to production","Owned release management for two years and automated dependency bumps with a Jenkins pipeline.",["Jenkins","Git","Ant","Vite","Vitest"]],
- ["AI in real products","Built LLM content generation for Zoho Show, Claude Code skills and agents my team uses, and an MCP server in my homelab.",["LLM APIs","Prompt engineering","Claude Code","MCP","GitHub Copilot"]]
+ ["Java backend services","Six and a half years of Java services on Spring Boot and Apache Struts, talking over REST and Protocol Buffers.",["Java","Spring Boot","Apache Struts","REST","Protocol Buffers","Microservices"]],
+ ["Real-time systems","Built live broadcast with WebRTC video and chat over WebSockets, and extended sync and conflict resolution in a collaborative editor on Operational Transformation.",["WebRTC","WebSockets","Operational Transformation","Event-driven design"]],
+ ["Correctness and speed under load","Built a Redis cache with TTL, eviction and invalidation in front of PostgreSQL to take read load off the database. At home, advisory locks and idempotent completion keep Collect Files right when uploads race.",["PostgreSQL","Redis","Advisory locks","Idempotent APIs","Hazelcast","Java concurrency"]],
+ ["Web security","Built Zoho Show's Subresource Integrity stack end to end and enforced CSP, encryption at rest and egress lockdown.",["SRI","CSP","Encryption at rest","Egress control"]],
+ ["Fast, maintainable front ends","Led a team of 3 moving a legacy jQuery/JSP app to React, owned the chart rendering engine, and made bulk slide operations 5x faster.",["React","Redux","TypeScript","Angular","Accessibility"]],
+ ["Self-hosting and operations","Run my own services behind one public entry point, single sign-on and encrypted storage, with health checks kept as code.",["Docker","NGINX","Tailscale","Authelia","Gatus","Loki","Grafana"]],
+ ["Shipping to production","Owned releases for two years, automated tests and dependency bumps in Jenkins, and built a thumbnail service with metrics and latency alerts.",["Jenkins","CI/CD","Git","Puppeteer","Vitest","JUnit"]],
+ ["AI in real products","Architected the AI content generation pipeline in Zoho Show, built Claude Code skills and agents my team uses, and run an MCP server in my homelab.",["LLM APIs","Prompt engineering","Claude Code","MCP","GitHub Copilot"]]
 ];
-document.getElementById('sk').innerHTML=sk.map(([h,d,t])=>`<article class="proj"><h3>${esc(h)}</h3><p>${esc(d)}</p><div class="tags">${t.map(x=>`<span>${esc(x)}</span>`).join('')}</div></article>`).join('')+`<p class="note" style="grid-column:1/-1">Languages: Java, JavaScript, TypeScript and Python.</p>`;
+const tool=[
+ ["Languages","Java, SQL, JavaScript (ES6+), TypeScript, Python"],
+ ["Backend and APIs","Spring Boot, Jersey, Hibernate/JPA, REST APIs, microservices, Apache Struts, Protocol Buffers, J2EE"],
+ ["Data and caching","PostgreSQL (query tuning, indexing), Redis, Hazelcast, HDFS, MongoDB, Cassandra"],
+ ["Messaging and search","Apache Kafka (event-driven architecture), Apache Lucene (full-text search)"],
+ ["Security","Content Security Policy, Subresource Integrity, encryption at rest, egress control, RBAC"],
+ ["Systems","Distributed systems, eventual consistency, Java concurrency, Postgres advisory locks, idempotent APIs, WebSocket, WebRTC, Operational Transformation"],
+ ["Frontend","React, Redux, Angular, HTML5, CSS3, accessibility"],
+ ["Cloud and DevOps","Docker, Kubernetes, AWS, Jenkins, CI/CD, Maven, Ant, Git, Sonar, NGINX, Grafana, Loki, JUnit, TestNG, Vitest"],
+ ["AI","LLM APIs, prompt engineering, Claude Code, GitHub Copilot, Codex, MCP"]
+];
+document.getElementById('sk').innerHTML=sk.map(([h,d,t])=>`<article class="proj"><h3>${esc(h)}</h3><p>${esc(d)}</p><div class="tags">${t.map(x=>`<span>${esc(x)}</span>`).join('')}</div></article>`).join('')+`<div class="tool" style="grid-column:1/-1"><h3>Full toolbox</h3><dl>${tool.map(([k,v])=>`<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl></div>`;
 }
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
