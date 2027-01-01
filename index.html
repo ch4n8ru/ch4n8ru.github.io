@@ -234,21 +234,10 @@ form.addEventListener("submit",async e=>{
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 const jobs=[
- {co:"Zoho",role:"Senior Software Engineer (Member Technical Staff)",when:"Feb 2021 – Present",pts:[
-  "Built an LLM content generation pipeline for a presentation product.",
-  "Owned live broadcast: WebRTC video and real-time chat.",
-  "Built the Subresource Integrity stack and locked down CSP and egress.",
-  "Led a team of 3 moving a legacy app to React.",
-  "Added a Redis cache in front of PostgreSQL.",
-  "Made bulk slide operations 5x faster.",
-  "Owned chart rendering and a Puppeteer thumbnail service.",
-  "Owned releases for two years, with CI in Jenkins.",
-  "Built Claude Code skills for the team; interviewed and mentored engineers."]},
- {co:"Ducen (Analance)",role:"Full Stack Developer",when:"Jul 2019 – Feb 2021 (intern until Oct 2020)",pts:[
-  "Built Angular charting components for a data analytics platform.",
-  "Protected a .NET Core backend with build obfuscation."]}
+ {co:"Zoho",role:"Senior Software Engineer (Member Technical Staff)",when:"Feb 2021 – Present",desc:"I build Java backend services and real-time features for a collaborative presentation product used at scale. My work spans AI content generation, live video broadcast over WebRTC, collaborative editing, caching, web security and rendering performance. I own modules end to end, led a React migration, ran releases for two years, and help the team grow through interviews, mentoring and shared AI tooling."},
+ {co:"Ducen (Analance)",role:"Full Stack Developer",when:"Jul 2019 – Feb 2021 (intern until Oct 2020)",desc:"Built Angular charting and UI components for a data analytics platform, with a C#/.NET Core backend."}
 ];
-document.getElementById('jobs').innerHTML=jobs.map(j=>`<div class="job"><div><h3>${esc(j.co)}</h3><div>${esc(j.role)}</div><div class="when">${esc(j.when)}</div></div><ul>${j.pts.map(p=>`<li>${esc(p)}</li>`).join('')}</ul></div>`).join('');
+document.getElementById('jobs').innerHTML=jobs.map(j=>`<div class="job"><div><h3>${esc(j.co)}</h3><div>${esc(j.role)}</div><div class="when">${esc(j.when)}</div></div><p style="margin:0;max-width:44em">${esc(j.desc)}</p></div>`).join('');
 
 const hl=[
  ["One door in","A single public entry point. Every other service stays on my private Tailscale network or on the Pi itself, and no admin screen is ever public."],
