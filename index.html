@@ -72,7 +72,7 @@ h3{font-size:20px;line-height:1.3;margin:0;font-weight:600}
 .job:first-of-type{border-top:0;padding-top:0}
 .job .when{color:var(--mute);font-size:15px;margin-top:4px}
 .job ul{margin:0;padding-left:1.1em}
-.job li{margin-bottom:10px;max-width:44em}
+.job li{margin-bottom:6px;max-width:44em}
 .projects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
 .proj{background:var(--bg);border:1.5px solid var(--plane);padding:clamp(20px,3vw,32px);display:flex;flex-direction:column;gap:14px}
 .proj p{margin:0}
@@ -235,20 +235,18 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 
 const jobs=[
  {co:"Zoho",role:"Senior Software Engineer (Member Technical Staff)",when:"Feb 2021 – Present",pts:[
-  "Architected and built the AI content generation pipeline for a presentation product: LLM integration, context-aware prompting and post-generation actions.",
-  "Module owner, Broadcast: built live broadcast with WebRTC video conferencing (signaling, ICE negotiation, media-session lifecycle) and real-time chat over WebSockets on Operational Transformation.",
-  "Built the product's Subresource Integrity stack end to end, and enforced CSP, encryption at rest and egress lockdown.",
-  "Led a team of 3 migrating a legacy jQuery/JSP app to React, with REST APIs on Java, structured logging and analytics, tested with Vitest.",
-  "Built a Redis cache (TTL, eviction, invalidation) in front of PostgreSQL to take read load off the database.",
-  "Diagnosed and fixed a critical rendering bottleneck in the editor, making bulk slide operations 5x faster.",
-  "Module owner, Chart rendering: owned the chart rendering engine end to end, adding reverse-order rendering and new formatting options.",
-  "Built a headless Chrome (Puppeteer) thumbnail service with success and error metrics and latency alerts, and fixed a production race between preview and video-thumbnail generation with event-driven coordination.",
-  "Owned releases for two years and automated tests and dependency bumps in Jenkins.",
-  "Extended client-server sync and conflict resolution in the real-time collaborative editor on Operational Transformation, with services integrated via Protocol Buffers.",
-  "Built team-wide Claude Code skills and agents, including code review; interviewed about 30 candidates, mentored 2 engineers and built onboarding for new joiners."]},
+  "Built an LLM content generation pipeline for a presentation product.",
+  "Owned live broadcast: WebRTC video and real-time chat.",
+  "Built the Subresource Integrity stack and locked down CSP and egress.",
+  "Led a team of 3 moving a legacy app to React.",
+  "Added a Redis cache in front of PostgreSQL.",
+  "Made bulk slide operations 5x faster.",
+  "Owned chart rendering and a Puppeteer thumbnail service.",
+  "Owned releases for two years, with CI in Jenkins.",
+  "Built Claude Code skills for the team; interviewed and mentored engineers."]},
  {co:"Ducen (Analance)",role:"Full Stack Developer",when:"Jul 2019 – Feb 2021 (intern until Oct 2020)",pts:[
-  "Built SVG charting and reusable Observable-pattern UI components in Angular for the Analance data analytics platform.",
-  "Added DLL obfuscation to the C#/.NET Core backend to protect proprietary logic in shipped builds."]}
+  "Built Angular charting components for a data analytics platform.",
+  "Protected a .NET Core backend with build obfuscation."]}
 ];
 document.getElementById('jobs').innerHTML=jobs.map(j=>`<div class="job"><div><h3>${esc(j.co)}</h3><div>${esc(j.role)}</div><div class="when">${esc(j.when)}</div></div><ul>${j.pts.map(p=>`<li>${esc(p)}</li>`).join('')}</ul></div>`).join('');
 
